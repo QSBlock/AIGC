@@ -1,0 +1,1543 @@
+{
+  "id": "h3-ref2va-whitebox-c-736x1312",
+  "revision": 0,
+  "last_node_id": 55,
+  "last_link_id": 19,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        60,
+        370
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "UNet名称",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "数据类型",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "UNET · H3 Ref2VA",
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_w6a8.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_ref2va_pruned_w6a8.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#3b6b8f",
+      "bgcolor": "#213344"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        60,
+        520
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "CLIP名称",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "类型",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "设备",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            4,
+            11
+          ]
+        }
+      ],
+      "title": "CLIP · Qwen3-VL",
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      },
+      "color": "#3b6b8f",
+      "bgcolor": "#213344"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        60,
+        740
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            5,
+            17
+          ]
+        }
+      ],
+      "title": "VAE · 视频",
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      },
+      "color": "#3b6b8f",
+      "bgcolor": "#213344"
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        60,
+        840
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "VAE · 音频",
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      },
+      "color": "#3b6b8f",
+      "bgcolor": "#213344"
+    },
+    {
+      "id": 20,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+        390,
+        370
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxH3SigmaShift"
+      },
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "视频偏移",
+          "name": "shift_video",
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift_video"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "音频偏移",
+          "name": "shift_audio",
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift_audio"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "Shift · 12 / 3",
+      "widgets_values": [
+        12,
+        3
+      ],
+      "widgets_values_named": {
+        "shift_video": 12,
+        "shift_audio": 3
+      },
+      "color": "#3f6f4f",
+      "bgcolor": "#223627"
+    },
+    {
+      "id": 25,
+      "type": "LoadVideo",
+      "pos": [
+        60,
+        970
+      ],
+      "size": [
+        270,
+        554
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "inputs": [
+        {
+          "localized_name": "文件",
+          "name": "file",
+          "type": "COMBO",
+          "widget": {
+            "name": "file"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "视频",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "白模动作视频",
+      "widgets_values": [
+        "pfw_ref2va_whitebox_1798344163_31ab40_ref_motion_736x1312_24fps_124.mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "pfw_ref2va_whitebox_1798344163_31ab40_ref_motion_736x1312_24fps_124.mp4",
+        "upload": "image"
+      },
+      "color": "#2f7a5c",
+      "bgcolor": "#1b332a"
+    },
+    {
+      "id": 26,
+      "type": "GetVideoComponents",
+      "pos": [
+        390,
+        970
+      ],
+      "size": [
+        140,
+        106
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "inputs": [
+        {
+          "localized_name": "视频",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "localized_name": "音频",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "localized_name": "帧率",
+          "name": "fps",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": null
+        },
+        {
+          "localized_name": "color_space",
+          "name": "color_space",
+          "type": "COMBO",
+          "links": null
+        }
+      ],
+      "title": "拆视频帧",
+      "color": "#4a6b8a",
+      "bgcolor": "#263445"
+    },
+    {
+      "id": 27,
+      "type": "ImageScale",
+      "pos": [
+        390,
+        1110
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "localized_name": "缩放算法",
+          "name": "upscale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "upscale_method"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "宽度",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "高度",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "裁剪",
+          "name": "crop",
+          "type": "COMBO",
+          "widget": {
+            "name": "crop"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "参考缩放 288×512",
+      "widgets_values": [
+        "area",
+        288,
+        512,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "area",
+        "width": 288,
+        "height": 512,
+        "crop": "disabled"
+      },
+      "color": "#4a6b8a",
+      "bgcolor": "#263445"
+    },
+    {
+      "id": 32,
+      "type": "LoadImage",
+      "pos": [
+        900,
+        1175
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "参考 1 · 正面",
+      "widgets_values": [
+        "pfw_ref2va_front_1798344163_26c380_ling_front.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "pfw_ref2va_front_1798344163_26c380_ling_front.png",
+        "upload": "image"
+      },
+      "color": "#2f7a5c",
+      "bgcolor": "#1b332a"
+    },
+    {
+      "id": 34,
+      "type": "LoadImage",
+      "pos": [
+        1180,
+        1175
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            8
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "参考 2 · 背面",
+      "widgets_values": [
+        "pfw_ref2va_back_1798344163_1d5bd3_ling_back.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "pfw_ref2va_back_1798344163_1d5bd3_ling_back.png",
+        "upload": "image"
+      },
+      "color": "#2f7a5c",
+      "bgcolor": "#1b332a"
+    },
+    {
+      "id": 35,
+      "type": "LoadImage",
+      "pos": [
+        1460,
+        1175
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            9
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "参考 3 · 脸部",
+      "widgets_values": [
+        "pfw_ref2va_stage_1798344163_6815b7_ling_face.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "pfw_ref2va_stage_1798344163_6815b7_ling_face.png",
+        "upload": "image"
+      },
+      "color": "#2f7a5c",
+      "bgcolor": "#1b332a"
+    },
+    {
+      "id": 40,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        880,
+        600
+      ],
+      "size": [
+        400,
+        464
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 4
+        },
+        {
+          "localized_name": "提示词",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "宽度",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "高度",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "长度",
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "参考图像尺寸",
+          "name": "ref_image_size",
+          "type": "COMBO",
+          "widget": {
+            "name": "ref_image_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 5
+        },
+        {
+          "localized_name": "audio_vae",
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 6
+        },
+        {
+          "name": "ref_images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 7
+        },
+        {
+          "localized_name": "ref_image_1",
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "localized_name": "ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 9
+        },
+        {
+          "localized_name": "ref_image_3",
+          "name": "ref_images.ref_image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "ref_videos",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 10
+        },
+        {
+          "localized_name": "ref_video_1",
+          "name": "ref_videos.ref_video_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "ref_video_audios",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "ref_audios",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "正向",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            13
+          ]
+        },
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "H3 Ref2VA 核心",
+      "widgets_values": [
+        "subject_definitions:\n<Subject 1> is the 2D anime schoolgirl whose appearance comes from <Picture 1>, <Picture 2>, and <Picture 3>. She has a chin-length blue-violet bob with one curved ahoge, straight bangs, large amber-gold eyes, a small yellow hair clip on the left side of her head, a black school blazer, a white collared shirt, a red ribbon bow, a blue pleated miniskirt, dark brown tights, and black loafers. Her face, body proportions, hairstyle, and uniform stay identical to the references.\n<Video 1> is the 5.167-second dance reference for choreography, timing, handheld camera movement, and framing only. Its performer, green hair, white fantasy costume, blue stage lettering, screen graphics, and watermark are not carried into the target; they are replaced by <Subject 1> and a clean stage.\n\nsummary:\n[reference generation] A 5.167-second vertical 9:16 2D anime dance shot in which <Subject 1> performs the complete movement phrase and follows the handheld camera movement of <Video 1> on a clean blue fantasy stage. Only <Video 1>'s motion, rhythm, and camera behavior are reused.\n\nretention_analysis:\n<Subject 1> (appears throughout [Shot 1]): fully_preserved - her blue-violet bob, ahoge, amber-gold eyes, yellow hair clip, black blazer, white shirt, red bow, blue pleated skirt, dark tights, and black loafers remain consistent with <Picture 1>, <Picture 2>, and <Picture 3>.\n<Video 1> (timing, body choreography, and camera path): partially_preserved - the 5.167-second rhythm, weight shifts, knee lifts, short full spin, arm and wrist gestures, full-body framing, and small handheld pan and tilt are transferred to <Subject 1>; the original performer, costume, stage lettering, and watermark are replaced.\n\ndetailed_description:\nThe target video is a clean, crisp 2D anime illustration with fine dark outlines, soft cel shading, and the cool blue-violet palette of <Picture 1>, <Picture 2>, and <Picture 3>. [Shot 1] One continuous 5.167-second vertical 9:16 shot, full-body framing from the top of the head to the shoes, with <Subject 1> centered on a clean deep-blue fantasy stage decorated with soft snowflakes, ice-crystal shapes, and a gently reflective floor; the backdrop carries no letters, logos, or watermark.\nAt 00:00.000 to 00:00.500, <Subject 1> faces the camera with her feet lightly crossed, elbows bent, and hands lifted near her waist and chest, wearing a small closed-mouth smile. She begins a light side step and opens both arms.\nAt 00:00.500 to 00:01.500, she flows through two soft side steps, sweeping her arms open and down, then lifting the wrists again, with relaxed shoulders and small counter-sway in the hips.\nAt 00:01.500 to 00:02.500, she shifts her weight to the viewer's left, extends the left arm diagonally outward while the right hand passes near her waist, lifts one knee, and lowers the foot into the next step.\nAt 00:02.500 to 00:03.000, she pivots toward the viewer's right, raises a knee, draws both arms across her chest, and launches into one full spin on the spot.\nAt 00:03.000 to 00:04.000, the full turn carries her back to the viewer and around to the front while her bob, blazer hem, and pleated skirt fan outward; keep her vertical axis and scale steady.\nAt 00:04.000 to 00:05.167, she completes the turn facing the camera, spreads both arms to shoulder height, takes a small step, lifts one knee, then draws her hands together in front of her chest near the end.\nThe camera reproduces <Video 1> exactly: a handheld eye-level vertical full-body shot with a slight low angle, subtle lateral pan that follows her weight shifts, gentle reframing through the spin, and small natural up-and-down drift. It stays one continuous take, with no cut, no orbit, no zoom-in, no close-up, and no change of lens. Her face, hair, uniform, and body stay on model; only natural fabric and hair movement is added. No second character, no green hair, no white costume, no photorealistic skin, no stage lettering, and no watermark appear.\n\noverall_soundscape:\nQuiet studio room tone with faint fabric rustle and soft footfalls; no speech and no singing.\n\nnon_diegetic_music:\nNone.\n",
+        736,
+        1312,
+        124,
+        "match"
+      ],
+      "widgets_values_named": {
+        "prompt": "subject_definitions:\n<Subject 1> is the 2D anime schoolgirl whose appearance comes from <Picture 1>, <Picture 2>, and <Picture 3>. She has a chin-length blue-violet bob with one curved ahoge, straight bangs, large amber-gold eyes, a small yellow hair clip on the left side of her head, a black school blazer, a white collared shirt, a red ribbon bow, a blue pleated miniskirt, dark brown tights, and black loafers. Her face, body proportions, hairstyle, and uniform stay identical to the references.\n<Video 1> is the 5.167-second dance reference for choreography, timing, handheld camera movement, and framing only. Its performer, green hair, white fantasy costume, blue stage lettering, screen graphics, and watermark are not carried into the target; they are replaced by <Subject 1> and a clean stage.\n\nsummary:\n[reference generation] A 5.167-second vertical 9:16 2D anime dance shot in which <Subject 1> performs the complete movement phrase and follows the handheld camera movement of <Video 1> on a clean blue fantasy stage. Only <Video 1>'s motion, rhythm, and camera behavior are reused.\n\nretention_analysis:\n<Subject 1> (appears throughout [Shot 1]): fully_preserved - her blue-violet bob, ahoge, amber-gold eyes, yellow hair clip, black blazer, white shirt, red bow, blue pleated skirt, dark tights, and black loafers remain consistent with <Picture 1>, <Picture 2>, and <Picture 3>.\n<Video 1> (timing, body choreography, and camera path): partially_preserved - the 5.167-second rhythm, weight shifts, knee lifts, short full spin, arm and wrist gestures, full-body framing, and small handheld pan and tilt are transferred to <Subject 1>; the original performer, costume, stage lettering, and watermark are replaced.\n\ndetailed_description:\nThe target video is a clean, crisp 2D anime illustration with fine dark outlines, soft cel shading, and the cool blue-violet palette of <Picture 1>, <Picture 2>, and <Picture 3>. [Shot 1] One continuous 5.167-second vertical 9:16 shot, full-body framing from the top of the head to the shoes, with <Subject 1> centered on a clean deep-blue fantasy stage decorated with soft snowflakes, ice-crystal shapes, and a gently reflective floor; the backdrop carries no letters, logos, or watermark.\nAt 00:00.000 to 00:00.500, <Subject 1> faces the camera with her feet lightly crossed, elbows bent, and hands lifted near her waist and chest, wearing a small closed-mouth smile. She begins a light side step and opens both arms.\nAt 00:00.500 to 00:01.500, she flows through two soft side steps, sweeping her arms open and down, then lifting the wrists again, with relaxed shoulders and small counter-sway in the hips.\nAt 00:01.500 to 00:02.500, she shifts her weight to the viewer's left, extends the left arm diagonally outward while the right hand passes near her waist, lifts one knee, and lowers the foot into the next step.\nAt 00:02.500 to 00:03.000, she pivots toward the viewer's right, raises a knee, draws both arms across her chest, and launches into one full spin on the spot.\nAt 00:03.000 to 00:04.000, the full turn carries her back to the viewer and around to the front while her bob, blazer hem, and pleated skirt fan outward; keep her vertical axis and scale steady.\nAt 00:04.000 to 00:05.167, she completes the turn facing the camera, spreads both arms to shoulder height, takes a small step, lifts one knee, then draws her hands together in front of her chest near the end.\nThe camera reproduces <Video 1> exactly: a handheld eye-level vertical full-body shot with a slight low angle, subtle lateral pan that follows her weight shifts, gentle reframing through the spin, and small natural up-and-down drift. It stays one continuous take, with no cut, no orbit, no zoom-in, no close-up, and no change of lens. Her face, hair, uniform, and body stay on model; only natural fabric and hair movement is added. No second character, no green hair, no white costume, no photorealistic skin, no stage lettering, and no watermark appear.\n\noverall_soundscape:\nQuiet studio room tone with faint fabric rustle and soft footfalls; no speech and no singing.\n\nnon_diegetic_music:\nNone.\n",
+        "width": 736,
+        "height": 1312,
+        "length": 124,
+        "ref_image_size": "match"
+      },
+      "color": "#99662a",
+      "bgcolor": "#3a2a16"
+    },
+    {
+      "id": 43,
+      "type": "CLIPTextEncode",
+      "pos": [
+        390,
+        520
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "localized_name": "文本",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "负向提示词",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#774b8d",
+      "bgcolor": "#2f2138"
+    },
+    {
+      "id": 50,
+      "type": "KSampler",
+      "pos": [
+        1410,
+        370
+      ],
+      "size": [
+        270,
+        262
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 12
+        },
+        {
+          "localized_name": "种子",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "采样器名称",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "localized_name": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "localized_name": "Latent图像",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 15
+        },
+        {
+          "localized_name": "降噪",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "KSampler · 6 步",
+      "widgets_values": [
+        20261227,
+        "fixed",
+        6,
+        1,
+        "res_multistep",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 20261227,
+        "control_after_generate": "fixed",
+        "steps": 6,
+        "cfg": 1,
+        "sampler_name": "res_multistep",
+        "scheduler": "simple",
+        "denoise": 1
+      },
+      "color": "#bd6429",
+      "bgcolor": "#3d2616"
+    },
+    {
+      "id": 51,
+      "type": "VAEDecode",
+      "pos": [
+        1760,
+        370
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "localized_name": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 16
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "VAE 解码",
+      "color": "#4080a8",
+      "bgcolor": "#1f3342"
+    },
+    {
+      "id": 53,
+      "type": "CreateVideo",
+      "pos": [
+        1760,
+        500
+      ],
+      "size": [
+        270,
+        174
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 18
+        },
+        {
+          "localized_name": "帧率",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "音频",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "bit_depth",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "bit_depth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "color_space",
+          "name": "color_space",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "color_space"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "色度子采样",
+          "name": "chroma_subsampling",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "chroma_subsampling"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "视频",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "title": "合成 · 24fps",
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      },
+      "color": "#6c58af",
+      "bgcolor": "#282343"
+    },
+    {
+      "id": 54,
+      "type": "SaveVideo",
+      "pos": [
+        2080,
+        500
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "localized_name": "视频",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 19
+        },
+        {
+          "localized_name": "文件名前缀",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "格式",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "编解码器",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "编码器",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "h3_ref2va_c",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "h3_ref2va_c",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      },
+      "color": "#6c58af",
+      "bgcolor": "#282343"
+    },
+    {
+      "id": 55,
+      "type": "MarkdownNote",
+      "pos": [
+        40,
+        24
+      ],
+      "size": [
+        1540,
+        244
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "H3 单角色白模 Ref2VA · C 默认 / 操作提示",
+      "widgets_values": [
+        "### MiniMax H3 单角色白模 Ref2VA · C 默认\n\n**736×1312 · 124 帧 · 24 fps · 原生 6 步 · CFG 1.0 · res_multistep / simple · 无 Turbo / 无 LoRA**\n\n- 动作参考：ImageScale(area) → 288×512，crop = disabled。\n- 三图顺序：<Picture 1> 正面 → <Picture 2> 背面 → <Picture 3> 脸部；白模视频 = <Video 1>。\n- 换素材：改三个 LoadImage 与 LoadVideo。改帧数保持 17k+5，并同步替换同帧数参考视频。\n- 旧 N6/E：缩放改 384×672；E 再加 8 步。"
+      ],
+      "widgets_values_named": {
+        "text": "### MiniMax H3 单角色白模 Ref2VA · C 默认\n\n**736×1312 · 124 帧 · 24 fps · 原生 6 步 · CFG 1.0 · res_multistep / simple · 无 Turbo / 无 LoRA**\n\n- 动作参考：ImageScale(area) → 288×512，crop = disabled。\n- 三图顺序：<Picture 1> 正面 → <Picture 2> 背面 → <Picture 3> 脸部；白模视频 = <Video 1>。\n- 换素材：改三个 LoadImage 与 LoadVideo。改帧数保持 17k+5，并同步替换同帧数参考视频。\n- 旧 N6/E：缩放改 384×672；E 再加 8 步。"
+      },
+      "color": "#5a4a81",
+      "bgcolor": "#29223d"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      20,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      25,
+      0,
+      26,
+      0,
+      "VIDEO"
+    ],
+    [
+      3,
+      26,
+      0,
+      27,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      2,
+      0,
+      40,
+      0,
+      "CLIP"
+    ],
+    [
+      5,
+      3,
+      0,
+      40,
+      6,
+      "VAE"
+    ],
+    [
+      6,
+      4,
+      0,
+      40,
+      7,
+      "VAE"
+    ],
+    [
+      7,
+      32,
+      0,
+      40,
+      9,
+      "IMAGE"
+    ],
+    [
+      8,
+      34,
+      0,
+      40,
+      10,
+      "IMAGE"
+    ],
+    [
+      9,
+      35,
+      0,
+      40,
+      11,
+      "IMAGE"
+    ],
+    [
+      10,
+      27,
+      0,
+      40,
+      14,
+      "IMAGE"
+    ],
+    [
+      11,
+      2,
+      0,
+      43,
+      1,
+      "CLIP"
+    ],
+    [
+      12,
+      20,
+      0,
+      50,
+      0,
+      "MODEL"
+    ],
+    [
+      13,
+      40,
+      0,
+      50,
+      6,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      43,
+      0,
+      50,
+      7,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      40,
+      1,
+      50,
+      8,
+      "LATENT"
+    ],
+    [
+      16,
+      50,
+      0,
+      51,
+      0,
+      "LATENT"
+    ],
+    [
+      17,
+      3,
+      0,
+      51,
+      1,
+      "VAE"
+    ],
+    [
+      18,
+      51,
+      0,
+      53,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      53,
+      0,
+      54,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① 模型 / 文本 / VAE",
+      "bounding": [
+        25,
+        300,
+        795,
+        630
+      ],
+      "color": "#3d5a73",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② 白模动作参考 / 缩放",
+      "bounding": [
+        25,
+        940,
+        710,
+        620
+      ],
+      "color": "#2f6652",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ 角色参考 · 正面 / 背面 / 脸部",
+      "bounding": [
+        840,
+        1135,
+        940,
+        390
+      ],
+      "color": "#4d6b3a",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "④ H3 Ref2VA 条件与采样",
+      "bounding": [
+        820,
+        280,
+        890,
+        830
+      ],
+      "color": "#8a5a2b",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "⑤ 解码 / 合成 / 输出",
+      "bounding": [
+        1720,
+        280,
+        680,
+        440
+      ],
+      "color": "#54407a",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.63,
+      "offset": [
+        280,
+        45
+      ]
+    },
+    "source": {
+      "apiPreset": "h3_ref2va_single_character_whitebox_c",
+      "frames": 124
+    }
+  },
+  "version": 0.4
+}

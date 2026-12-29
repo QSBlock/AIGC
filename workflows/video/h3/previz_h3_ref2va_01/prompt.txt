@@ -1,0 +1,26 @@
+subject_definitions:
+<Subject 1> is the anime girl whose appearance comes from <Picture 1>, <Picture 2>, and <Picture 3>. She has a short mint-green bob, golden-yellow eyes, two black hair clips on the left side of her head, a red drop earring on her left ear, a cropped white high-collar jacket with dark-green collar, cuffs and hem, voluminous sleeves, a dark-green diagonal chest strap, a black belt, dark-gray cargo shorts with a side pocket on her left thigh, and black mid-calf boots.
+<Subject 2> is the empty pink heart-themed stage shown in <Picture 4>, with a pink background and white vertical stripes, glossy gold, pink, lavender and light-blue heart balloons, strawberries, macarons, candies, and translucent bubbles.
+<Video 1> is the 5.17-second whitebox reference video for camera framing, movement timing, and body choreography. Its gray block mannequin and provisional test stage are placeholders; they are replaced by <Subject 1> and <Subject 2>.
+
+summary:
+[reference generation] A 5.17-second vertical 3:4 2D anime shot in <Subject 2>'s pink heart stage, with <Subject 1> replacing the gray mannequin in <Video 1>. The target follows <Video 1>'s framing, camera motion, asymmetric arm sequence, single-index and open-palm hand shapes, and timing without cuts or added actions.
+
+retention_analysis:
+<Subject 1> (appears throughout [Shot 1]): fully_preserved - her face, mint-green bob, gold eyes, hair clips, red earring, white cropped jacket, green trim, diagonal strap, black belt, dark-gray cargo shorts, side pocket, and black boots remain consistent with <Picture 1>, <Picture 2>, and <Picture 3>.
+<Subject 2> (appears throughout [Shot 1]): fully_preserved - the pink and white striped backdrop and the floating heart balloons, strawberries, macarons, candies, and bubbles remain consistent with <Picture 4>.
+<Video 1> (camera, framing, motion timing, and body choreography): fully_preserved - the continuous medium framing, slow camera drift, exact beat timing, torso lean, asymmetric left/right arm poses, index-finger points, and open-palm shapes are followed; only its gray mannequin and provisional test-stage appearance are replaced.
+
+detailed_description:
+The target video is a clean, colorful 2D anime illustration with crisp outlines, soft cel shading, and a bright pink-and-white palette. [Shot 1] One continuous 5.17-second shot, vertical 3:4, medium near-full-body framing from the top of the head to the upper thighs, knees below the frame, with the top of the head about 13% below the upper edge. <Subject 1> stands centered and faces the camera in front of <Subject 2>; the background retains the exact heart balloon, strawberry, macaron, candy, bubble, pink-board, and white-stripe layout and colors of <Picture 4>.
+From 00:00.000 to 00:00.500, <Subject 1> holds the pose from the opening of <Video 1>: the arm on the viewer's left is bent with the forearm lifted and only the index finger extended upward near shoulder height, while the arm on the viewer's right hangs lower with an open hand. Her expression is softly smiling and her gaze stays toward the camera.
+At 00:00.500 to 00:01.500, follow <Video 1> exactly as the arms alternate: the viewer-left arm lowers and the viewer-right arm lifts, then the hands shift into the next asymmetrical position. Keep the left and right actions distinct; never mirror them.
+At 00:02.000, <Subject 1> raises the arm on the viewer's left diagonally high above her shoulder while the arm on the viewer's right extends horizontally outward near chest height; the torso begins a subtle tilt. At 00:03.000, the viewer-right arm rises vertically with one index finger while the viewer-left arm crosses the chest area with an open palm; at 00:03.500 to 00:04.500, the torso leans toward the viewer's right as the arms make the next non-symmetrical diagonal gestures from <Video 1>. At 00:05.000, return through the final pose of the reference. At every moment, copy which arm is higher, lower, crossing the chest, extended sideways, or bent, with the same timing as <Video 1>.
+The camera follows <Video 1>: it holds a steady medium shot with subtle natural sway for the first half, then drifts slowly to the left during the second half while <Subject 1> remains centered and at the same scale. No cuts, no scene change, no orbit, no zoom-in, no close-up, no added camera shake. The face, hair, clothing, accessories, and body proportions stay unchanged throughout; sleeves and jacket hem move naturally with the arms; the stage remains flat and consistent in <Picture 4>'s 2D anime style.
+Only <Subject 1> is present; no gray blocks, mannequin parts, wireframe, or placeholder geometry appear.
+
+overall_soundscape:
+Quiet indoor room tone with very soft fabric rustle from the sleeves; no speech and no other sound.
+
+non_diegetic_music:
+None.

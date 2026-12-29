@@ -1,0 +1,268 @@
+{
+  "14": {
+    "inputs": {
+      "video": [
+        "13",
+        0
+      ]
+    },
+    "class_type": "GetVideoComponents"
+  },
+  "4": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
+  "19": {
+    "inputs": {
+      "strength": 0.8,
+      "control_video": [
+        "14",
+        0
+      ],
+      "start_percent": 0.0,
+      "model_patch": [
+        "18",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "model": [
+        "8",
+        0
+      ],
+      "end_percent": 1.0
+    },
+    "class_type": "MiniMaxH3FunControlNetApply"
+  },
+  "12": {
+    "inputs": {
+      "images": [
+        "10",
+        0
+      ],
+      "audio": [
+        "11",
+        0
+      ],
+      "fps": 24.0
+    },
+    "class_type": "CreateVideo"
+  },
+  "20": {
+    "inputs": {
+      "format": "auto",
+      "filename_prefix": "h3_mogedepth328",
+      "video": [
+        "12",
+        0
+      ]
+    },
+    "class_type": "SaveVideo"
+  },
+  "22": {
+    "inputs": {
+      "image": "goth_v_front.png"
+    },
+    "class_type": "LoadImage",
+    "is_changed": [
+      "22969432aabc6e2e59391d73d0c97b99fd0f37990edddf381e10dbd3cb1aba83"
+    ]
+  },
+  "6": {
+    "inputs": {
+      "width": 480,
+      "vae": [
+        "3",
+        0
+      ],
+      "length": 328,
+      "ref_image_size": "match",
+      "clip": [
+        "5",
+        1
+      ],
+      "height": 832,
+      "ref_images": {
+        "image4": [
+          "24",
+          0
+        ],
+        "image1": [
+          "21",
+          0
+        ],
+        "image3": [
+          "23",
+          0
+        ],
+        "image2": [
+          "22",
+          0
+        ]
+      },
+      "prompt": "the girl in <Picture 1>, short silver white wavy hair, purple eyes, black sheer hooded veil covering her head with lace trim, black choker with purple butterfly, black gothic dress, she moves her body and hands following the depth structure, upper body framing, dark moonlit gothic cathedral background with butterflies, anime illustration, clean lineart, smooth natural motion",
+      "audio_vae": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ReferenceToVideo"
+  },
+  "11": {
+    "inputs": {
+      "samples": [
+        "9",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeAudio"
+  },
+  "18": {
+    "inputs": {
+      "name": "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors"
+    },
+    "class_type": "ModelPatchLoader"
+  },
+  "5": {
+    "inputs": {
+      "strength_model": 1.0,
+      "clip": [
+        "2",
+        0
+      ],
+      "strength_clip": 1.0,
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+    },
+    "class_type": "LoraLoader"
+  },
+  "23": {
+    "inputs": {
+      "image": "goth_v_side.png"
+    },
+    "class_type": "LoadImage",
+    "is_changed": [
+      "d9cdb72a8ee39ef80fff12a7829ca945895255857fab146d311c179c7d758424"
+    ]
+  },
+  "8": {
+    "inputs": {
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "model": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3SigmaShift"
+  },
+  "13": {
+    "inputs": {
+      "file": "moge_depth328.mp4"
+    },
+    "class_type": "LoadVideo",
+    "is_changed": [
+      1795601650.2198653
+    ]
+  },
+  "24": {
+    "inputs": {
+      "image": "goth_v_back.png"
+    },
+    "class_type": "LoadImage",
+    "is_changed": [
+      "4d122e813cfb1a52caff2cd1e274dbdfe2de5327b63ba98f4949d6580d202d6c"
+    ]
+  },
+  "2": {
+    "inputs": {
+      "device": "default",
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax"
+    },
+    "class_type": "CLIPLoader"
+  },
+  "21": {
+    "inputs": {
+      "image": "goth_first_576.png"
+    },
+    "class_type": "LoadImage",
+    "is_changed": [
+      "e64aff87a5d51d99ab2f8ed18d7c9b7af1dc8a0f7c5bd2f7ba20e4e8b0efda9c"
+    ]
+  },
+  "7": {
+    "inputs": {
+      "text": "realistic, photo, pink background, candy, hearts, no hood, bare head, blurry, low quality, watermark, text, letters, extra limbs, extra arms, deformed face, different character, flicker",
+      "clip": [
+        "5",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "1": {
+    "inputs": {
+      "weight_dtype": "default",
+      "unet_name": "minimax_h3_fl2va_pruned_w6a8.safetensors"
+    },
+    "class_type": "UNETLoader"
+  },
+  "10": {
+    "inputs": {
+      "samples": [
+        "9",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "9": {
+    "inputs": {
+      "denoise": 1.0,
+      "seed": 20261280,
+      "negative": [
+        "7",
+        0
+      ],
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "latent_image": [
+        "6",
+        1
+      ],
+      "positive": [
+        "6",
+        0
+      ],
+      "model": [
+        "19",
+        0
+      ],
+      "steps": 8,
+      "scheduler": "simple"
+    },
+    "class_type": "KSampler"
+  },
+  "3": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "class_type": "VAELoader"
+  }
+}

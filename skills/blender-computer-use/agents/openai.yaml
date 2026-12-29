@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 视口建模"
+  short_description: "用截图和鼠标键盘在 Blender 建模，逐步核对选区、形体和拓扑"
+  default_prompt: "请用 $blender-computer-use 通过界面按我的参考图建立可编辑的镜像头模，检查正侧面后另存工程。"

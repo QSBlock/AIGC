@@ -1,0 +1,195 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_w6a8.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "20": {
+    "class_type": "MiniMaxH3SigmaShift",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift_video": 12.0,
+      "shift_audio": 3.0
+    }
+  },
+  "25": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "pfw_full_seg01_ref_1798345268_93ad03_seg01_ref_736x1312_24fps_141.mp4"
+    }
+  },
+  "26": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "25",
+        0
+      ]
+    }
+  },
+  "27": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "26",
+        0
+      ],
+      "upscale_method": "area",
+      "width": 288,
+      "height": 512,
+      "crop": "disabled"
+    }
+  },
+  "32": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "pfw_full_seg01_front_1798345268_62bbee_ling_front.png"
+    }
+  },
+  "34": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "pfw_full_seg01_back_1798345268_2fbb24_ling_back.png"
+    }
+  },
+  "35": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "pfw_full_seg01_face_1798345268_525fcd_ling_face.png"
+    }
+  },
+  "40": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the 2D anime schoolgirl whose appearance comes from <Picture 1>, <Picture 2>, and <Picture 3>. She has a chin-length blue-violet bob with one curved ahoge, straight bangs, large amber-gold eyes, a small yellow hair clip on the left side of her head, a black school blazer, a white collared shirt, a red ribbon bow, a blue pleated miniskirt, dark brown tights, and black loafers. Her face, body proportions, hairstyle, and uniform stay identical to the references.\n<Video 1> is the first 5.875-second dance reference for choreography, timing, handheld camera movement, and framing only. Its performer, green hair, white fantasy costume, blue stage lettering, screen graphics, and watermark are not carried into the target; they are replaced by <Subject 1> and a clean stage.\n\nsummary:\n[reference generation] A 5.875-second vertical 9:16 2D anime dance shot in which <Subject 1> performs the complete opening dance phrase and follows the handheld camera movement of <Video 1> on a clean blue fantasy stage. Only <Video 1>'s motion, rhythm, and camera behavior are reused.\n\nretention_analysis:\n<Subject 1> (appears throughout [Shot 1]): fully_preserved - her blue-violet bob, ahoge, amber-gold eyes, yellow hair clip, black blazer, white shirt, red bow, blue pleated skirt, dark tights, and black loafers remain consistent with <Picture 1>, <Picture 2>, and <Picture 3>.\n<Video 1> (timing, body choreography, and camera path): partially_preserved - the 5.875-second rhythm, weight shifts, knee lifts, arm swings, wrist positions, full-body framing, and small handheld pan and tilt are transferred to <Subject 1>; the original performer, costume, stage lettering, and watermark are replaced.\n\ndetailed_description:\nThe target video is a clean, crisp 2D anime illustration with fine dark outlines, soft cel shading, and the cool blue-violet palette of <Picture 1>, <Picture 2>, and <Picture 3>. [Shot 1] One continuous 5.875-second vertical 9:16 shot, full-body framing from the top of the head to the shoes, with <Subject 1> centered on a deep-blue fantasy stage decorated with soft snowflakes, ice-crystal shapes, a blue swan silhouette, and a reflective floor; the backdrop has no letters, logos, or watermark.\nAt 00:00.000 to 00:00.500, <Subject 1> begins in the exact opening pose of <Video 1>: both arms open loosely at hip height, one foot lifted, knees soft, and a small closed-mouth smile. She steps sideways and starts lifting both forearms.\nAt 00:00.500 to 00:01.500, she raises both hands near her head while lifting one knee, then sets the foot down and lifts the other knee; her arms alternate between bent-up and open-out positions with the same timing and left-right order as <Video 1>.\nAt 00:01.500 to 00:02.500, she sweeps the viewer-left arm outward, draws the other hand near her chest, then lifts the knee on the viewer's right. At 00:02.500 she raises one arm high and opens the other hand as the lifted foot kicks back.\nAt 00:02.500 to 00:03.500, she brings both hands together near her chest while lifting a knee, then opens both arms wide and kicks one leg diagonally out to the side. Her torso and hips counter-sway without changing scale.\nAt 00:03.500 to 00:04.500, she lowers into the next step, sweeps one arm diagonally upward while the other drops, and lifts the opposite knee; her head stays mostly toward the camera.\nAt 00:04.500 to 00:05.875, she turns her torso three-quarters toward the viewer's right, brings her hands together in front of her chest, and continues the alternating steps and knee lifts through the final pose of the reference.\nThe camera reproduces <Video 1>: a handheld eye-level vertical full-body shot with a slight low angle, subtle lateral pan that follows her weight shifts, and small natural up-and-down drift. It stays one continuous take, with no cut, no orbit, no zoom-in, no close-up, and no change of lens. Her face, hair, uniform, and body stay on model; only natural fabric and hair movement is added. No second character, no green hair, no white costume, no photorealistic skin, no stage lettering, and no watermark appear.\n\noverall_soundscape:\nQuiet studio room tone with faint fabric rustle and soft footfalls; no speech and no singing.\n\nnon_diegetic_music:\nNone.\n",
+      "width": 736,
+      "height": 1312,
+      "length": 141,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "32",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "34",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "35",
+        0
+      ],
+      "ref_videos.ref_video_0": [
+        "27",
+        0
+      ]
+    }
+  },
+  "43": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "2",
+        0
+      ]
+    }
+  },
+  "50": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261227,
+      "steps": 6,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "model": [
+        "20",
+        0
+      ],
+      "positive": [
+        "40",
+        0
+      ],
+      "negative": [
+        "43",
+        0
+      ],
+      "latent_image": [
+        "40",
+        1
+      ]
+    }
+  },
+  "51": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "50",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "53": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "51",
+        0
+      ],
+      "fps": 24.0
+    }
+  },
+  "54": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "53",
+        0
+      ],
+      "filename_prefix": "bench_C",
+      "format": "auto"
+    }
+  }
+}
